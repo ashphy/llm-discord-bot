@@ -11,8 +11,8 @@ const OutputSchema = z.object({
 		.describe("The programming language of the generated code"),
 	description: z
 		.string()
-		.optional()
-		.describe("Brief description of what the code does"),
+		.nullable()
+		.describe("Brief description of what the code does, or null if not needed"),
 });
 
 export const CodeGenerationTool = createTool({
