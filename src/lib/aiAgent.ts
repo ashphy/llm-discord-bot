@@ -10,6 +10,7 @@ import {
 } from "./channelMessages.js";
 import type { Conversation } from "./conversation.js";
 import type { StoredImagePart } from "./discordImages.js";
+import { dropReasoning } from "./dropReasoning.js";
 import {
 	drainGeneratedImages,
 	GENERATED_IMAGES_KEY,
@@ -121,7 +122,7 @@ export class AiAgent {
 		const messages = this.conversation.messages;
 
 		// 会話履歴にはS3への参照だけを保持しているため、送信直前に実体へ差し替える
-		const hydratedMessages = await hydrateImageParts(messages);
+		const hydratedMessages = await hydrateImageParts(dropReasoning(messages));
 
 		const stream = await agent.stream(
 			hydratedMessages as Parameters<typeof agent.stream>[0],

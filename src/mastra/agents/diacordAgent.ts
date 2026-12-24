@@ -29,7 +29,7 @@ export const discordAgent = new Agent({
 		const workingMemory = await readWorkingMemory(userId);
 		return SYSTEM_PROMPT_GAL(workingMemory?.memory);
 	},
-	model: anthropic("claude-sonnet-5-5"),
+	model: anthropic("claude-sonnet-5-6"),
 	memory: new Memory({
 		storage: new LibSQLStore({
 			id: "discord-agent-memory",

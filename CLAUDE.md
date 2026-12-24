@@ -30,8 +30,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **Listeners**: `src/listeners/reply.ts` - A reply to a bot message continues that conversation; a mention of the bot (or its managed role, which autocomplete lists under the same name) starts a new one
 
 #### AI Agent System
-- **Main Agent**: `src/mastra/agents/diacordAgent.ts` - Discord-specific agent using Claude Sonnet 4
+- **Main Agent**: `src/mastra/agents/diacordAgent.ts` - Discord-specific agent using Claude Sonnet 5.6
 - **Core Logic**: `src/lib/aiAgent.ts` - AiAgent class managing conversations and streaming responses
+- **Past reasoning is not sent back**: Claude Sonnet 5.6 returns a 400 error when a request carries reasoning created under a different system prompt, and ours changes on every reply (current time, working memory). `src/lib/dropReasoning.ts` removes the reasoning of past replies before sending
 - **Memory**: Uses LibSQLStore with in-memory database for conversation persistence
 - **Tools**: Located in `src/mastra/tools/` including web research, code execution, YouTube analysis
 - **Gemini via Vertex AI**: `src/lib/vertexAi.ts` builds both the `@ai-sdk/google-vertex` provider and the `@google/genai` client from a service account key. The Gemini API (AI Studio) moved to prepaid billing in 2026, so the bot calls Vertex AI instead. Deep Think and code execution use `gemini-4-hydrogen`
