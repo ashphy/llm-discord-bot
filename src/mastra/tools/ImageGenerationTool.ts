@@ -15,7 +15,7 @@ import {
 	uploadImage,
 } from "../../lib/imageStore.js";
 
-const IMAGE_MODEL = "gpt-image-2.5-flare";
+const IMAGE_MODEL = "gpt-image-2.6-flare";
 
 /** 入力画像の上限 */
 const MAX_SOURCE_IMAGES = 16;

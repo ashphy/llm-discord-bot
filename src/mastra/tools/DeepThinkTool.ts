@@ -23,7 +23,7 @@ export const DeepThinkTool = createTool({
 	}),
 	execute: async ({ question }) => {
 		const { text, sources } = await generateText({
-			model: vertex("gemini-3.1-pro-preview"),
+			model: vertex("gemini-4-hydrogen"),
 			prompt: question,
 		});
 

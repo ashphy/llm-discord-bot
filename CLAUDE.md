@@ -34,7 +34,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **Core Logic**: `src/lib/aiAgent.ts` - AiAgent class managing conversations and streaming responses
 - **Memory**: Uses LibSQLStore with in-memory database for conversation persistence
 - **Tools**: Located in `src/mastra/tools/` including web research, code execution, YouTube analysis
-- **Gemini via Vertex AI**: `src/lib/vertexAi.ts` builds both the `@ai-sdk/google-vertex` provider and the `@google/genai` client from a service account key. The Gemini API (AI Studio) moved to prepaid billing in 2026, so the bot calls Vertex AI instead; `gemini-3.1-pro-preview` is served only from the `global` location
+- **Gemini via Vertex AI**: `src/lib/vertexAi.ts` builds both the `@ai-sdk/google-vertex` provider and the `@google/genai` client from a service account key. The Gemini API (AI Studio) moved to prepaid billing in 2026, so the bot calls Vertex AI instead. Deep Think and code execution use `gemini-4-hydrogen`
 - **MCP Integration**: Context7 MCP server for documentation retrieval
 
 #### Database & Storage
@@ -52,7 +52,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **`src/lib/imageStore.ts`**: S3 upload/download plus `hydrateImageParts()`, which swaps `s3://` references for the actual bytes right before the request is sent to the LLM. Expired images are replaced with a text placeholder
 
 #### Image Generation
-- **`src/mastra/tools/ImageGenerationTool.ts`**: generates and edits images with OpenAI `gpt-image-2.5-flare`
+- **`src/mastra/tools/ImageGenerationTool.ts`**: generates and edits images with OpenAI `gpt-image-2.6-flare`
 - Returning the bytes from a tool would blow up the context, so the tool stores the image in S3 and pushes it onto a queue held in `RequestContext` (`src/lib/generatedImages.ts`). `AiAgent` drains the queue while reading the stream and hands each image to the `onImage` callback, which posts it as a standalone Discord message
 - To edit an image, the model passes an `s3://` reference: user attachments are listed in `<attachedImages>` on the user message, and generated images come back as the tool result's `ref`
 

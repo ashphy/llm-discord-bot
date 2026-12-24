@@ -30,7 +30,7 @@ export const CodeGenerationTool = createTool({
 	execute: async ({ specification }) => {
 		try {
 			const result = await generateText({
-				model: openai("gpt-6.1-sol"),
+				model: openai("gpt-6.2-sol"),
 				instructions: dedent`You are **CodeGen**, a concise code generation agent for Discord environments.
 
 **Core Principles:**

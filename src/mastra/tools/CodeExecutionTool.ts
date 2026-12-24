@@ -18,7 +18,7 @@ export const CodeExecutionTool = createTool({
 	}),
 	execute: async ({ specification }) => {
 		const response = await genAi.models.generateContent({
-			model: "gemini-3.1-pro-preview",
+			model: "gemini-4-hydrogen",
 			contents: [specification],
 			config: {
 				tools: [{ codeExecution: {} }],
