@@ -3,7 +3,7 @@ import { Agent } from "@mastra/core/agent";
 import { LibSQLStore } from "@mastra/libsql";
 import { Memory } from "@mastra/memory";
 import { readWorkingMemory } from "../../db/workingMemory.js";
-import { SYSTEM_PROMPT_SANTA } from "../../lib/systemPrompt.js";
+import { SYSTEM_PROMPT_GAL } from "../../lib/systemPrompt.js";
 import { mcp } from "../mcp-servers/context7.js";
 import { ChannelHistoryTool } from "../tools/ChannelHistoryTool.js";
 import { CodeExecutionTool } from "../tools/CodeExecutionTool.js";
@@ -27,7 +27,7 @@ export const discordAgent = new Agent({
 	instructions: async ({ requestContext }) => {
 		const userId = requestContext.get("userId") as string;
 		const workingMemory = await readWorkingMemory(userId);
-		return SYSTEM_PROMPT_SANTA(workingMemory?.memory);
+		return SYSTEM_PROMPT_GAL(workingMemory?.memory);
 	},
 	model: anthropic("claude-sonnet-5-6"),
 	memory: new Memory({
